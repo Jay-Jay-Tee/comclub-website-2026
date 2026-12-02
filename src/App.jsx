@@ -3,14 +3,19 @@ import { useLocation, Routes, Route } from 'react-router-dom';
 import {
   About,
   Article,
+  BlueprintIndex,
+  Elections,
   Events,
   Feedback,
+  Guides,
   Home,
   Merch,
   MerchProduct,
   NotFound,
   Privacy,
   Resources,
+  Sponsors,
+  Welfare,
 } from './pages';
 import { Toaster } from 'react-hot-toast';
 import NavigationBar from './layout/NavigationBar';
@@ -45,6 +50,11 @@ function App() {
               <Route path='' element={<Merch />} />
               <Route path=':designId' element={<MerchProduct />} />
             </Route>
+            <Route path='/guides' element={<Guides />} />
+            <Route path='/welfare' element={<Welfare />} />
+            <Route path='/sponsors' element={<Sponsors />} />
+            <Route path='/elections' element={<Elections />} />
+            <Route path='/blueprint' element={<BlueprintIndex />} />
             <Route path='*' element={<NotFound />} />
           </Routes>
         </div>

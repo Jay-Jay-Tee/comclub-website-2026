@@ -5,12 +5,15 @@ import Gallery from './Gallery';
 import HomeFeedback from './HomeFeedback';
 import HomeHero from './HomeHero';
 import HomeMerch from './HomeMerch';
+import { HomeStartHere } from './HomePlanned';
 import NusPosts from './NusPosts';
 
 function Home() {
   return (
     <div className='home'>
       <HomeHero />
+
+      <HomeStartHere />
 
       <EventsPreview />
 

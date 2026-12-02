@@ -1,0 +1,57 @@
+.blueprint-code {
+  @apply
+    px-1.5
+    py-0.5
+    rounded
+    bg-slate-100
+    font-mono
+    text-sm
+    text-highlight
+  ;
+}
+
+.blueprint-table {
+  @apply
+    w-full
+    text-left
+    text-sm
+  ;
+}
+
+.blueprint-table th {
+  @apply
+    pb-2
+    border-b-2
+    border-outline
+    font-heading
+    font-bold
+    text-primary
+  ;
+}
+
+.blueprint-table td {
+  @apply
+    py-3
+    pr-4
+    border-b
+    border-slate-200
+    align-top
+  ;
+}
+
+.blueprint-table td:nth-child(2) a {
+  @apply
+    font-mono
+    text-primary
+    underline
+    decoration-highlight
+    underline-offset-2
+  ;
+}
+
+.blueprint-table td:nth-child(3) {
+  @apply
+    whitespace-nowrap
+    text-slate-500
+  ;
+}

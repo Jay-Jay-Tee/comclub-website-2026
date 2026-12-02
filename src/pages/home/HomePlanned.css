@@ -1,0 +1,13 @@
+/* Not <section>s: the global section rule in home/index.css would make them 80vh tall. */
+.home-plan {
+  @apply
+    grid
+    gap-5
+    px-4
+    py-12
+    sm:px-8
+    md:grid-cols-2
+    md:px-12
+    lg:px-20
+  ;
+}
