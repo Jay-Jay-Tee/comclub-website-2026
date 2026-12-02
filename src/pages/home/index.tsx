@@ -4,7 +4,8 @@ import EventsPreview from './EventsPreview';
 import Gallery from './Gallery';
 import HomeFeedback from './HomeFeedback';
 import HomeHero from './HomeHero';
-import { HomeMerchTeaser, HomeStartHere } from './HomePlanned';
+import HomeMerch from './HomeMerch';
+import { HomeStartHere } from './HomePlanned';
 import NusPosts from './NusPosts';
 
 function Home() {
@@ -27,7 +28,7 @@ function Home() {
         ]}
       />
 
-      <HomeMerchTeaser />
+      <HomeMerch />
 
       <HomeFeedback />
     </div>

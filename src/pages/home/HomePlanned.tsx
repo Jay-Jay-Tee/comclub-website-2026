@@ -1,7 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import Blueprint from '../../components/Blueprint';
-import { storeSummary } from '../merch/merchData';
 import '../../components/Blueprint.css';
 import './HomePlanned.css';
 
@@ -23,19 +21,6 @@ export function HomeStartHere() {
       >
         A short welcome for freshies with three links: the freshie guide, orientation, and our Telegram.
       </Blueprint>
-    </div>
-  );
-}
-
-// Real: a strip pointing to the merch shop.
-export function HomeMerchTeaser() {
-  return (
-    <div className='home-merch'>
-      <div>
-        <h2>Merch</h2>
-        <p>{storeSummary()}</p>
-      </div>
-      <Link to='/merch' className='home-button home-button--primary'>Shop merch</Link>
     </div>
   );
 }

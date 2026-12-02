@@ -164,7 +164,9 @@ function Product() {
                 ))}
               </div>
               <p className='product-stock'>
-                {chosen ? stockNote(chosen) : 'Crossed-out sizes are sold out.'}
+                {chosen
+                  ? stockNote(chosen)
+                  : variant.sizes.some((entry) => entry.soldOut) && 'Crossed-out sizes are sold out.'}
               </p>
             </fieldset>
           )}
@@ -187,7 +189,7 @@ function Product() {
           )}
           {buyable && (
             <p className='product-hint'>
-              Opens our NUSync store showing just this {variant.sizes.length ? 'colour' : 'item'}.
+              Opens our NUSync store showing just this {variant.swatch ? 'colour' : 'item'}.
               {variant.sizes.length > 0 && (size
                 ? ` Set the quantity on the ${size} row and check out.`
                 : ' Set the quantity for your size and check out.')}
