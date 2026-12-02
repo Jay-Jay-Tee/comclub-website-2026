@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Blueprint from '../../components/Blueprint';
-import { dropSummary } from '../merch/merchData';
+import { storeSummary } from '../merch/merchData';
 import '../../components/Blueprint.css';
 import './HomePlanned.css';
 
@@ -27,15 +27,15 @@ export function HomeStartHere() {
   );
 }
 
-// Real: a strip pointing to the merch page, with where the current drop is at.
+// Real: a strip pointing to the merch shop.
 export function HomeMerchTeaser() {
   return (
     <div className='home-merch'>
       <div>
         <h2>Merch</h2>
-        <p>{dropSummary()}</p>
+        <p>{storeSummary()}</p>
       </div>
-      <Link to='/merch' className='home-button home-button--primary'>See the drop</Link>
+      <Link to='/merch' className='home-button home-button--primary'>Shop merch</Link>
     </div>
   );
 }

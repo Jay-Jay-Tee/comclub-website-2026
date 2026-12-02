@@ -1,98 +1,74 @@
-import React from 'react';
-import { GoArrowUpRight } from 'react-icons/go';
-import Blueprint from '../../components/Blueprint';
-import { DropStatus, MerchItem, drop, dropStatus, dropSummary, formatPrice, items, orderLink } from './merchData';
-import '../../components/Blueprint.css';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import ProductArt from './ProductArt';
+import { categories, designs, formatPrice, store, stockUpdated } from './merchData';
 import './index.css';
 
-const STEPS = [
-  { title: 'Pick here', copy: 'Browse the drop, check prices and the size guide.' },
-  { title: 'Order on NUSync', copy: 'Log in with your NUS account and pay there. This site never sees your details.' },
-  { title: 'Collect', copy: 'Collection time and place go up here once ordering closes.' },
-];
-
-function OrderButton({ item, status }: { item: MerchItem; status: DropStatus }) {
-  const link = orderLink(item);
-
-  if (item.soldOut) return <span className='merch-order merch-order--off'>Sold out</span>;
-  if (status === 'open' && link) {
-    return (
-      <a className='merch-order' href={link} target='_blank' rel='noreferrer'>
-        Order on NUSync
-        <GoArrowUpRight aria-hidden='true' />
-      </a>
-    );
-  }
-
-  const label = {
-    tbc: 'Coming soon',
-    upcoming: 'Not open yet',
-    open: 'Link coming soon',
-    closed: 'Orders closed',
-  }[status];
-  return <span className='merch-order merch-order--off'>{label}</span>;
-}
+const FILTERS = [{ id: 'all', label: 'All' }, ...categories];
 
 function Merch() {
-  const status = dropStatus();
+  const [filter, setFilter] = useState('all');
+  const shown = designs.filter((design) => filter === 'all' || design.category === filter);
 
   return (
-    <div className='plan-page merch-page'>
-      <header className='plan-page-head'>
-        <h1>Merch</h1>
-        <p>{drop.name}. Browse here, order on NUSync.</p>
-        <p className={`merch-status merch-status--${status}`}>{dropSummary(status)}</p>
+    <div className='shop'>
+      <header className='shop-head'>
+        <div>
+          <h1>Merch</h1>
+          <p>{store.tagline}</p>
+        </div>
+        <p className={`shop-status${store.open ? ' shop-status--open' : ''}`}>
+          {store.open ? 'Store open · order through NUSync' : 'Store closed for now'}
+        </p>
       </header>
 
-      <ol className='merch-steps'>
-        {STEPS.map(({ title, copy }, index) => (
-          <li key={title}>
-            <span className='merch-step-number'>{index + 1}</span>
-            <div>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <div className='shop-filters' role='group' aria-label='Filter products'>
+        {FILTERS.map(({ id, label }) => {
+          const count = designs.filter((design) => id === 'all' || design.category === id).length;
+          return (
+            <button key={id} type='button' aria-pressed={filter === id} onClick={() => setFilter(id)}>
+              {label}
+              <span>{count}</span>
+            </button>
+          );
+        })}
+      </div>
 
-      <div className='plan-section'>
-        <h2>The drop</h2>
-        <ul className='merch-grid'>
-          {items.map((item) => (
-            <li key={item.id} className='merch-card'>
-              {item.image
-                ? <img src={item.image} alt={item.name} className='merch-photo' />
-                : <Blueprint title={`${item.name} photo`} needs='Product photos from the merch IC' tall />}
-              <div className='merch-card-body'>
-                <div className='merch-card-head'>
-                  <h3>{item.name}</h3>
-                  <span className='merch-price'>{formatPrice(item.price)}</span>
+      <ul className='shop-grid'>
+        {shown.map((design) => {
+          const first = design.variants[0];
+          const colours = design.variants.filter((variant) => variant.swatch);
+          return (
+            <li key={design.id}>
+              <Link to={`/merch/${design.id}`} className='shop-card'>
+                <div className='shop-card-art'>
+                  {design.image
+                    ? <img src={design.image} alt={design.name} />
+                    : <ProductArt kind={design.category} colour={first.swatch} label={design.name} />}
+                  {design.soldOut && <span className='shop-badge'>Sold out</span>}
                 </div>
-                {item.description && <p>{item.description}</p>}
-                {item.sizes.length > 0 && (
-                  <ul className='merch-sizes' aria-label='Sizes'>
-                    {item.sizes.map((size) => <li key={size}>{size}</li>)}
-                  </ul>
-                )}
-                <OrderButton item={item} status={status} />
-              </div>
+                <div className='shop-card-body'>
+                  <h2>{design.name}</h2>
+                  <p className='shop-card-price'>{formatPrice(design.price)}</p>
+                  {colours.length > 0 ? (
+                    <ul className='shop-swatches' aria-label={`${design.variants.length} colours`}>
+                      {colours.map((variant) => (
+                        <li key={variant.label} style={{ background: variant.swatch }} title={variant.label} />
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className='shop-card-options'>{design.variants.length} options</p>
+                  )}
+                </div>
+              </Link>
             </li>
-          ))}
-        </ul>
-      </div>
+          );
+        })}
+      </ul>
 
-      <div className='plan-section plan-grid'>
-        <Blueprint title='Size guide' needs='Measurements from the supplier' seenOn='Most merch stores'>
-          Chest and length per size, in cm, with a note on fit (oversized or regular).
-        </Blueprint>
-        <Blueprint title='Merch FAQ' needs='Answers from the merch IC'>
-          Can I change my order, what if I miss collection, can someone collect for me, refunds.
-        </Blueprint>
-        <Blueprint title='Past drops' seenOn='CDE Club (shirt sale on their homepage)'>
-          Photos of earlier designs, so people know what the club has made before.
-        </Blueprint>
-      </div>
+      <p className='shop-footnote'>
+        Stock as of {stockUpdated}. NUSync has the final say on what&#39;s left.
+      </p>
     </div>
   );
 }

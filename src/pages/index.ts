@@ -7,6 +7,7 @@ import Feedback from './feedback';
 import Guides from './guides';
 import Home from './home';
 import Merch from './merch';
+import MerchProduct from './merch/Product';
 import NotFound from './notfound';
 import Privacy from './privacy';
 import Resources from './resources/index';
@@ -23,6 +24,7 @@ export {
   Guides,
   Home,
   Merch,
+  MerchProduct,
   NotFound,
   Privacy,
   Resources,

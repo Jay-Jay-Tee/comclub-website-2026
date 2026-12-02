@@ -9,7 +9,11 @@ const PLAN = [
   {
     area: 'New pages',
     rows: [
-      { what: 'Merch: browse here, order on NUSync', where: '/merch', status: 'Built, needs real items' },
+      {
+        what: 'Merch shop: real NUSync catalogue and stock, buy on NUSync',
+        where: '/merch',
+        status: 'Built, needs photos',
+      },
       {
         what: 'SoC Guides (freshie, modules, focus areas, SEP, internships, S/U)',
         where: '/guides',

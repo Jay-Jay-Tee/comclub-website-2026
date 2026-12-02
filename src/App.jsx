@@ -10,6 +10,7 @@ import {
   Guides,
   Home,
   Merch,
+  MerchProduct,
   NotFound,
   Privacy,
   Resources,
@@ -45,7 +46,10 @@ function App() {
             </Route>
             <Route path='/resources' element={<Resources />} />
             <Route path='/feedback' element={<Feedback />} />
-            <Route path='/merch' element={<Merch />} />
+            <Route path='/merch'>
+              <Route path='' element={<Merch />} />
+              <Route path=':designId' element={<MerchProduct />} />
+            </Route>
             <Route path='/guides' element={<Guides />} />
             <Route path='/welfare' element={<Welfare />} />
             <Route path='/sponsors' element={<Sponsors />} />

@@ -1,73 +1,146 @@
-import { format, isAfter, isBefore, parseISO } from 'date-fns';
-import data from './merch.json';
+import { format, parseISO } from 'date-fns';
+import merch from './merch.json';
+import stock from './stock.json';
 import { asset } from '../../lib/asset';
 
 /*
  * How merch works with NUSync
  * ---------------------------
- * This site never takes orders or payments. It is the shop window: photos, prices, sizes and when the drop is
- * open. Ordering and payment happen on NUSync, so every "Order" button just opens the NUSync link for that item
- * (or for the whole drop, if NUSync only gives one link). Nothing about the buyer touches this site.
+ * Ordering and payment happen in the club's NUSync store. This site is the shop window: it shows each design
+ * properly (photos, colours, sizes in order, what's sold out) and its "Buy on NUSync" button opens the store
+ * already filtered to that exact product, using NUSync's search_word link parameter.
  *
- * To run a drop, edit merch.json only:
- *   drop.orderUrl    the NUSync link for the drop (used when an item has no link of its own)
- *   drop.opens       when ordering opens, e.g. "2027-01-12T10:00:00+08:00"
- *   drop.closes      when ordering closes
- *   drop.collection  where and when to collect, shown once orders close
- *   items[].orderUrl the NUSync link for that item, if NUSync has one per item
- *   items[].soldOut  true to mark an item sold out
- *   items[].image    a path under /public, e.g. "/merch/tee.jpg"
- * The page works out "opens soon / open / closed" from the dates, so nobody has to edit code to open a drop.
+ * Two files feed the shop:
+ *   merch.json  written by hand: which NUSync products make up each design and colour, photos, descriptions,
+ *               the size chart and store rules. A variant's `product` must match the NUSync product name
+ *               exactly (without the size in brackets).
+ *   stock.json  a snapshot of the NUSync store taken with scripts/merch-snapshot.js: every product row with
+ *               its price, whether it's sold out and, from the seller view, how many are left.
  */
 
-export interface MerchItem {
+export const LOW_STOCK = 3;
+
+// NUSync uses both XXL and 2XL; they sort together.
+const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', 'XXL|2XL', '3XL', '4XL', '5XL', '6XL', '7XL'];
+const sizeRank = (size: string) => SIZE_ORDER.findIndex((entry) => entry.split('|').includes(size));
+const isSize = (label: string) => sizeRank(label) !== -1;
+
+interface StockRow {
+  name: string;
+  price: number;
+  soldOut: boolean;
+  available?: number;
+}
+
+export interface SizeStock {
+  size: string;
+  soldOut: boolean;
+  available?: number;
+}
+
+export interface Variant {
+  label: string;
+  swatch?: string;
+  code?: string;
+  product: string;
+  price: number | null;
+  /** Empty for products without sizes (socks, CoolSpot shirts). */
+  sizes: SizeStock[];
+  /** For products without sizes. */
+  available?: number;
+  soldOut: boolean;
+  /** False when the product isn't in the latest snapshot, e.g. it was renamed on NUSync. */
+  inStore: boolean;
+  orderUrl: string;
+}
+
+export interface Design {
   id: string;
   name: string;
+  category: string;
   description: string;
-  price: number | null;
-  sizes: string[];
   image: string;
-  orderUrl: string;
+  sizeNote?: string[];
+  variants: Variant[];
+  price: number | null;
   soldOut: boolean;
 }
 
-export interface MerchDrop {
-  name: string;
-  orderUrl: string;
-  opens: string;
-  closes: string;
-  collection: string;
+export interface SizeChart {
+  unit: string;
+  note: string;
+  columns: string[];
+  fits: { fit: string; rows: (string | number)[][] }[];
 }
 
-export type DropStatus = 'tbc' | 'upcoming' | 'open' | 'closed';
+const rows: StockRow[] = stock.products;
 
-export const drop: MerchDrop = data.drop;
-export const items: MerchItem[] = data.items.map((item) => ({ ...item, image: item.image ? asset(item.image) : '' }));
+const orderUrl = (search: string) => `${merch.store.url}&search_word=${encodeURIComponent(search)}`;
 
-const formatDate = (iso: string) => format(parseISO(iso), 'd MMM, h:mm a');
+function buildVariant(variant: (typeof merch.designs)[number]['variants'][number]): Variant {
+  const exact = rows.find((row) => row.name === variant.product);
+  const prefix = `${variant.product} (`;
+  const sized = rows
+    .map((row) => ({ row, size: row.name.startsWith(prefix) ? row.name.slice(prefix.length, -1) : '' }))
+    .filter(({ size }) => isSize(size))
+    .sort((a, b) => sizeRank(a.size) - sizeRank(b.size));
 
-export function dropStatus(now: Date = new Date()): DropStatus {
-  if (!drop.opens || !drop.closes) return 'tbc';
-  if (isBefore(now, parseISO(drop.opens))) return 'upcoming';
-  if (isAfter(now, parseISO(drop.closes))) return 'closed';
-  return 'open';
+  const matched = exact ? [exact] : sized.map(({ row }) => row);
+  const sizes = sized.map(({ row, size }) => ({ size, soldOut: row.soldOut, available: row.available }));
+  const prices = matched.map((row) => row.price);
+
+  return {
+    label: variant.label,
+    swatch: 'swatch' in variant ? variant.swatch : undefined,
+    code: 'code' in variant ? variant.code : undefined,
+    product: variant.product,
+    price: prices.length ? Math.min(...prices) : null,
+    sizes: exact ? [] : sizes,
+    available: exact?.available,
+    soldOut: matched.length > 0 && matched.every((row) => row.soldOut),
+    inStore: matched.length > 0,
+    orderUrl: orderUrl(('code' in variant && variant.code) || variant.product),
+  };
 }
 
-/** One line describing where the drop is at, for the page header and the homepage teaser. */
-export function dropSummary(status: DropStatus = dropStatus()): string {
-  switch (status) {
-    case 'upcoming':
-      return `Orders open ${formatDate(drop.opens)}`;
-    case 'open':
-      return `Ordering is open until ${formatDate(drop.closes)}`;
-    case 'closed':
-      return drop.collection ? `Orders are closed. Collection: ${drop.collection}` : 'Orders are closed';
-    default:
-      return 'Next drop: dates to be announced';
-  }
+export const designs: Design[] = merch.designs.map((design) => {
+  const variants = design.variants.map(buildVariant);
+  const prices = variants.map((variant) => variant.price).filter((price): price is number => price !== null);
+  return {
+    id: design.id,
+    name: design.name,
+    category: design.category,
+    description: design.description,
+    image: design.image ? asset(design.image) : '',
+    sizeNote: 'sizeNote' in design ? design.sizeNote : undefined,
+    variants,
+    price: prices.length ? Math.min(...prices) : null,
+    soldOut: variants.every((variant) => variant.soldOut || !variant.inStore),
+  };
+});
+
+export const store = merch.store;
+export const categories = merch.categories;
+export const rules = merch.rules;
+export const sizeChart: SizeChart = merch.sizeChart;
+
+export const stockUpdated = format(parseISO(stock.updatedAt), 'd MMM yyyy, h:mm a');
+
+export const formatPrice = (price: number | null) => {
+  if (price === null) return 'Price TBC';
+  return `$${price % 1 ? price.toFixed(2) : price}`;
+};
+
+/** One line about the store, for the homepage teaser. */
+export function storeSummary(): string {
+  if (!store.open) return 'The store is closed right now. Check back for the next drop.';
+  const prices = designs.map((design) => design.price).filter((price): price is number => price !== null);
+  return `${designs.length} designs, from ${formatPrice(Math.min(...prices))}. Order through NUSync.`;
 }
 
-/** The NUSync link for an item, falling back to the drop's link. */
-export const orderLink = (item: MerchItem) => item.orderUrl || drop.orderUrl;
-
-export const formatPrice = (price: number | null) => (price === null ? 'Price TBC' : `$${price.toFixed(2)}`);
+/** "Only 2 left", "Sold out", or nothing when there's plenty. */
+export function stockNote(item: { soldOut: boolean; available?: number }): string {
+  if (item.soldOut || item.available === 0) return 'Sold out';
+  if (item.available !== undefined && item.available <= LOW_STOCK) return `Only ${item.available} left`;
+  return '';
+}
