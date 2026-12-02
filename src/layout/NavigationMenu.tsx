@@ -14,6 +14,8 @@ function NavigationMenu() {
     'Home': '/',
     'About': '/about',
     'Events': '/events',
+    'Guides': '/guides',
+    'Merch': '/merch',
     'Resources': '/resources',
     'Photos': 'https://www.flickr.com/photos/137141057@N04/albums/',
   };

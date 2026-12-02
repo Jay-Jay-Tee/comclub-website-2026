@@ -4,12 +4,15 @@ import EventsPreview from './EventsPreview';
 import Gallery from './Gallery';
 import HomeFeedback from './HomeFeedback';
 import HomeHero from './HomeHero';
+import { HomeMerchTeaser, HomeStartHere } from './HomePlanned';
 import NusPosts from './NusPosts';
 
 function Home() {
   return (
     <div className='home'>
       <HomeHero />
+
+      <HomeStartHere />
 
       <EventsPreview />
 
@@ -23,6 +26,8 @@ function Home() {
           { type: 'features', label: 'Features' },
         ]}
       />
+
+      <HomeMerchTeaser />
 
       <HomeFeedback />
     </div>

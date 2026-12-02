@@ -1,0 +1,51 @@
+{
+  "drop": {
+    "name": "Computing Club merch",
+    "orderUrl": "",
+    "opens": "",
+    "closes": "",
+    "collection": ""
+  },
+  "items": [
+    {
+      "id": "tee",
+      "name": "Club tee",
+      "description": "Placeholder: replace with the real item.",
+      "price": null,
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "image": "",
+      "orderUrl": "",
+      "soldOut": false
+    },
+    {
+      "id": "hoodie",
+      "name": "Hoodie",
+      "description": "Placeholder: replace with the real item.",
+      "price": null,
+      "sizes": ["S", "M", "L", "XL"],
+      "image": "",
+      "orderUrl": "",
+      "soldOut": false
+    },
+    {
+      "id": "tote",
+      "name": "Tote bag",
+      "description": "Placeholder: replace with the real item.",
+      "price": null,
+      "sizes": [],
+      "image": "",
+      "orderUrl": "",
+      "soldOut": false
+    },
+    {
+      "id": "stickers",
+      "name": "Sticker pack",
+      "description": "Placeholder: replace with the real item.",
+      "price": null,
+      "sizes": [],
+      "image": "",
+      "orderUrl": "",
+      "soldOut": false
+    }
+  ]
+}

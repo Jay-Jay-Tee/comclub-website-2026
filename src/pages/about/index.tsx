@@ -12,6 +12,8 @@ import {
 } from '@heroicons/react/solid';
 import WindowCard from '../../layout/WindowCard';
 import RolesSection from './RolesSection';
+import Blueprint from '../../components/Blueprint';
+import '../../components/Blueprint.css';
 import './index.css';
 import { asset } from '../../lib/asset';
 
@@ -239,8 +241,37 @@ function About() {
         </a>
       </div>
 
+      <div className='about-plan'>
+        <Blueprint
+          title='29th MC group photo'
+          needs='The committee group photo'
+          seenOn='NUS Law Club, Bizad Club, NUS Medical Society (all open on one)'
+          tall
+        >
+          The whole committee in one photo, full width, before the individual cards.
+        </Blueprint>
+        <Blueprint
+          title='What each wing does'
+          needs='A short blurb and a few event photos per wing'
+          seenOn='NUS Law Club (a page per directorate)'
+        >
+          Under each wing heading: two or three lines on what the wing runs, with photos. The wing chips
+          above could open a page per wing.
+        </Blueprint>
+      </div>
+
       <div id='committee-tree' className='about-committee scroll-mt-24'>
         <RolesSection></RolesSection>
+      </div>
+
+      <div className='about-plan'>
+        <Blueprint
+          title='Past committees'
+          needs='Group photos and names of past MCs, as far back as we have them'
+          seenOn='NUS Law Club (every committee since 1980)'
+        >
+          An archive of every Management Committee since 1998, newest first.
+        </Blueprint>
       </div>
     </div>
   );

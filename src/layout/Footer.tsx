@@ -48,8 +48,14 @@ function Footer() {
     { label: 'Home', to: '/' },
     { label: 'About', to: '/about' },
     { label: 'Events', to: '/events' },
+    { label: 'Guides', to: '/guides' },
+    { label: 'Merch', to: '/merch' },
+    { label: 'Welfare', to: '/welfare' },
     { label: 'Resources', to: '/resources' },
+    { label: 'Elections', to: '/elections' },
+    { label: 'Sponsors', to: '/sponsors' },
     { label: 'Feedback', to: '/feedback' },
+    { label: 'Site blueprint', to: '/blueprint' },
   ];
 
   return (

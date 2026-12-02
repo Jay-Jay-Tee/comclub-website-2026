@@ -547,3 +547,15 @@
     transform: translateY(4px);
   }
 }
+
+/* Planned parts (blueprint/site-plan branch). */
+.about-plan {
+  @apply
+    grid
+    gap-5
+    px-6
+    py-10
+    sm:px-8
+    lg:px-20
+  ;
+}

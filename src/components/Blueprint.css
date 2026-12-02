@@ -1,0 +1,202 @@
+/* Blueprint placeholder: dashed outline on grid paper, so planned parts can't be mistaken for finished ones. */
+.blueprint {
+  @apply
+    flex
+    flex-col
+    gap-2
+    w-full
+    rounded-xl
+    border-2
+    border-dashed
+    border-highlight
+    p-5
+    text-left
+    text-primary
+  ;
+  background-color: #f5f9fe;
+  background-image:
+    linear-gradient(rgba(97, 175, 239, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(97, 175, 239, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.blueprint--tall {
+  @apply
+    justify-center
+    min-h-[16rem]
+    items-center
+    text-center
+  ;
+}
+
+.blueprint-kicker {
+  @apply
+    font-mono
+    text-xs
+    text-highlight
+  ;
+}
+
+.blueprint h4 {
+  @apply
+    font-heading
+    font-bold
+    text-lg
+  ;
+}
+
+.blueprint-body {
+  @apply
+    max-w-prose
+    text-sm
+    leading-relaxed
+    text-slate-600
+  ;
+}
+
+.blueprint-body a {
+  @apply
+    font-bold
+    text-primary
+    underline
+    decoration-highlight
+    underline-offset-2
+  ;
+}
+
+.blueprint-body ul {
+  @apply
+    mt-1
+    list-disc
+    pl-5
+  ;
+}
+
+.blueprint-meta {
+  @apply
+    flex
+    flex-wrap
+    gap-x-6
+    gap-y-1
+    mt-1
+    text-xs
+  ;
+}
+
+.blueprint--tall .blueprint-meta {
+  @apply
+    justify-center
+  ;
+}
+
+.blueprint-meta>div {
+  @apply
+    flex
+    gap-1.5
+  ;
+}
+
+.blueprint-meta dt {
+  @apply
+    font-bold
+    text-primary
+  ;
+}
+
+.blueprint-meta dd {
+  @apply
+    text-slate-500
+  ;
+}
+
+/* Shared shell for the new planned pages (guides, welfare, sponsors, elections, blueprint). */
+.plan-page {
+  @apply
+    w-full
+    max-w-6xl
+    mx-auto
+    px-4
+    py-14
+    sm:px-8
+    md:py-20
+  ;
+}
+
+.plan-page-head {
+  @apply
+    max-w-2xl
+    mb-10
+  ;
+}
+
+.plan-page-head>h1 {
+  @apply
+    font-heading
+    font-bold
+    text-5xl
+    text-primary
+    md:text-6xl
+  ;
+}
+
+.plan-page-head>p {
+  @apply
+    mt-4
+    text-lg
+    leading-relaxed
+    text-slate-600
+  ;
+}
+
+.plan-grid {
+  @apply
+    grid
+    gap-5
+    sm:grid-cols-2
+    lg:grid-cols-3
+  ;
+}
+
+.plan-stack {
+  @apply
+    flex
+    flex-col
+    gap-5
+  ;
+}
+
+.plan-section {
+  @apply
+    mt-14
+  ;
+}
+
+.plan-section>h2 {
+  @apply
+    mb-5
+    font-heading
+    font-bold
+    text-2xl
+    text-primary
+  ;
+}
+
+.plan-links {
+  @apply
+    flex
+    flex-col
+    gap-2
+  ;
+}
+
+.plan-links a {
+  @apply
+    font-bold
+    text-primary
+    underline
+    decoration-highlight
+    decoration-2
+    underline-offset-4
+    hover:text-highlight
+  ;
+}

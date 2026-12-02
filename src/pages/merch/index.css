@@ -1,0 +1,218 @@
+.merch-status {
+  @apply
+    inline-block
+    mt-5
+    px-4
+    py-2
+    rounded-lg
+    border-2
+    border-outline
+    text-base
+    font-bold
+    text-primary
+    bg-white
+  ;
+  box-shadow: 4px 4px 0 #365486;
+}
+
+.merch-status--open {
+  @apply
+    bg-[#e9f9ef]
+  ;
+}
+
+/* How ordering works */
+.merch-steps {
+  @apply
+    grid
+    gap-4
+    md:grid-cols-3
+  ;
+}
+
+.merch-steps>li {
+  @apply
+    flex
+    gap-4
+    p-5
+    rounded-xl
+    border-2
+    border-outline
+    bg-white
+  ;
+}
+
+.merch-step-number {
+  @apply
+    flex
+    flex-none
+    items-center
+    justify-center
+    w-9
+    h-9
+    rounded-full
+    bg-primary
+    font-heading
+    font-bold
+    text-white
+  ;
+}
+
+.merch-steps h3 {
+  @apply
+    font-heading
+    font-bold
+    text-primary
+  ;
+}
+
+.merch-steps p {
+  @apply
+    mt-1
+    text-sm
+    text-slate-600
+  ;
+}
+
+/* Items */
+.merch-grid {
+  @apply
+    grid
+    gap-6
+    sm:grid-cols-2
+    lg:grid-cols-4
+  ;
+}
+
+.merch-card {
+  @apply
+    flex
+    flex-col
+    overflow-hidden
+    rounded-2xl
+    border-2
+    border-outline
+    bg-white
+  ;
+  box-shadow: 6px 6px 0 #365486;
+}
+
+.merch-card>.blueprint {
+  @apply
+    rounded-none
+    border-0
+    border-b-2
+  ;
+}
+
+.merch-photo {
+  @apply
+    w-full
+    aspect-square
+    object-cover
+    border-b-2
+    border-outline
+  ;
+}
+
+.merch-card-body {
+  @apply
+    flex
+    flex-col
+    flex-1
+    gap-3
+    p-4
+  ;
+}
+
+.merch-card-head {
+  @apply
+    flex
+    items-baseline
+    justify-between
+    gap-3
+  ;
+}
+
+.merch-card-head h3 {
+  @apply
+    font-heading
+    font-bold
+    text-lg
+    text-primary
+  ;
+}
+
+.merch-price {
+  @apply
+    flex-none
+    text-sm
+    font-bold
+    text-slate-600
+  ;
+}
+
+.merch-card-body>p {
+  @apply
+    text-sm
+    text-slate-600
+  ;
+}
+
+.merch-sizes {
+  @apply
+    flex
+    flex-wrap
+    gap-1.5
+  ;
+}
+
+.merch-sizes>li {
+  @apply
+    px-2
+    py-0.5
+    rounded-md
+    border
+    border-slate-300
+    text-xs
+    font-bold
+    text-slate-600
+  ;
+}
+
+.merch-order {
+  @apply
+    inline-flex
+    items-center
+    justify-center
+    gap-1.5
+    mt-auto
+    px-4
+    py-2.5
+    rounded-lg
+    bg-primary
+    font-subheading
+    font-bold
+    text-sm
+    text-white
+    transition-transform
+    duration-100
+    hover:scale-[1.03]
+  ;
+}
+
+.merch-order>svg {
+  @apply
+    w-4
+    h-4
+  ;
+}
+
+.merch-order--off {
+  @apply
+    bg-slate-200
+    text-slate-500
+    hover:scale-100
+    cursor-default
+  ;
+}
