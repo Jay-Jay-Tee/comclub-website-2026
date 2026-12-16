@@ -10,6 +10,7 @@ import Officer from './Officer';
 import Roles from './Roles';
 import ElectionProcess from './Process';
 import Results from './Results';
+import { BY_ELECTION_STATUS, byElectionPhase } from './byElectionStatus';
 
 // Same look as the home page buttons.
 const buttonClass = 'px-6 py-3 rounded-lg border-2 border-primary font-subheading font-bold '
@@ -18,6 +19,8 @@ const buttonClass = 'px-6 py-3 rounded-lg border-2 border-primary font-subheadin
 const NOMINATION_FORM = '/elections/48th NUSSU EXCO Representative By-Elections Nomination Form.docx';
 
 function Elections() {
+  const phase = byElectionPhase();
+
   return (
     <section className='elections h-full gap-4'>
       <h1 className='title'>29th Management Committee Elections</h1>
@@ -34,17 +37,16 @@ function Elections() {
           content={
             <div className='flex flex-col items-center gap-4 px-6 py-8 text-center'>
               <h2 className='text-2xl font-bold text-primary'>48th NUSSU EXCO Representative By-Elections</h2>
-              <p className='text-neutral-600 text-lg'>
-                Two NUSSU EXCO Representatives will be elected. Nominations close on{' '}
-                <b>15 December 2026, 1200H</b>.
-              </p>
+              <p className='text-neutral-600 text-lg'>{BY_ELECTION_STATUS[phase]}</p>
               <div className='flex flex-wrap justify-center gap-3'>
                 <Link to='/elections/by-elections' className={`${buttonClass} bg-primary text-white`}>
                   View details
                 </Link>
-                <a href={asset(NOMINATION_FORM)} className={`${buttonClass} text-primary`}>
-                  Nomination form
-                </a>
+                {phase === 'nominations' && (
+                  <a href={asset(NOMINATION_FORM)} className={`${buttonClass} text-primary`}>
+                    Nomination form
+                  </a>
+                )}
               </div>
             </div>
           }

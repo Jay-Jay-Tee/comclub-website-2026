@@ -1,11 +1,44 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { TimelineEvents } from './constants';
 
 export interface TimelineEvent {
   title: string;
   date: string;
   description: React.ReactNode;
+  /** When the stage starts and ends. With these, the timeline marks past, current and upcoming stages. */
+  start?: Date;
+  end?: Date;
 }
+
+type Stage = 'done' | 'now' | 'next';
+
+function stageOf(event: TimelineEvent, now: Date): Stage | undefined {
+  if (!event.start) {
+    return undefined;
+  }
+  const end = event.end ?? event.start;
+  if (now >= end) {
+    return 'done';
+  }
+  return now >= event.start ? 'now' : 'next';
+}
+
+/** The current time, refreshed every minute so an open page moves on by itself. */
+function useNow() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return now;
+}
+
+const dotClass: Record<Stage | 'plain', string> = {
+  plain: 'bg-[#e58e26]',
+  done: 'bg-gray-300',
+  now: 'bg-[#e58e26] ring-4 ring-orange-200',
+  next: 'bg-white border-2 border-[#e58e26]',
+};
 
 interface TimelineProps {
   events?: TimelineEvent[];
@@ -13,6 +46,8 @@ interface TimelineProps {
 }
 
 function Timeline({ events = TimelineEvents, blurb }: TimelineProps) {
+  const now = useNow();
+
   return (
     <div className='relative h-full mt-4 mb-8'>
       <div className='max-w-5xl py-4 mx-auto'>
@@ -48,22 +83,35 @@ function Timeline({ events = TimelineEvents, blurb }: TimelineProps) {
                 before:top-2 before:bottom-0 before:w-0.5 before:-left-3
                 before:dark:bg-gray-300 translate-x-[20px] sm:translate-x-0'
             >
-              {events.map((event, index) => (
-                <div
-                  key={index}
-                  className='flex flex-col relative before:absolute before:top-2 before:w-4
-                        before:h-4 before:rounded-full before:left-[-35px]
-                        before:z-[1] before:dark:bg-[#e58e26]'
-                >
-                  <h3 className='text-xl font-semibold tracking-wide'>
-                    {event.title}
-                  </h3>
-                  <time className='text-xs p-2 tracking-wide uppercase dark:text-gray-600'>
-                    {event.date}
-                  </time>
-                  <p className='mt-3'>{event.description}</p>
-                </div>
-              ))}
+              {events.map((event, index) => {
+                const stage = stageOf(event, now);
+                return (
+                  <div
+                    key={index}
+                    className={`flex flex-col relative ${stage === 'done' ? 'text-gray-400' : ''}`}
+                    aria-current={stage === 'now' ? 'step' : undefined}
+                  >
+                    <span className='absolute top-2 left-[-35px] z-[1] w-4 h-4'>
+                      {stage === 'now' && (
+                        <span className='absolute inset-0 rounded-full bg-[#e58e26] opacity-60 animate-ping'></span>
+                      )}
+                      <span className={`absolute inset-0 rounded-full ${dotClass[stage ?? 'plain']}`}></span>
+                    </span>
+                    <h3 className={`text-xl font-semibold tracking-wide ${stage === 'now' ? 'text-primary' : ''}`}>
+                      {event.title}
+                      {stage === 'now' && (
+                        <span className='ml-3 align-middle text-xs font-bold uppercase tracking-wide text-[#e58e26]'>
+                          Now
+                        </span>
+                      )}
+                    </h3>
+                    <time className={`text-xs p-2 tracking-wide uppercase ${stage === 'done' ? '' : 'text-gray-600'}`}>
+                      {event.date}
+                    </time>
+                    <p className='mt-3'>{event.description}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

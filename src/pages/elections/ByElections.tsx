@@ -7,6 +7,7 @@ import Footer from './Footer';
 import RoleCard, { RoleMember } from '../about/RoleCard';
 import MemberModal from '../about/MemberModal';
 import { findCommitteeMember, useSelectedMember } from '../about/committee';
+import { BY_ELECTION_DATES as D, BY_ELECTION_STATUS, byElectionPhase } from './byElectionStatus';
 import './index.css';
 
 // Everything on this page comes from the club's By-Election Standing Orders
@@ -24,31 +25,42 @@ const timelineEvents: TimelineEvent[] = [
     title: 'Nominations open',
     date: '12 Dec 2026, Saturday',
     description: 'Nomination forms can be submitted from this date.',
+    start: D.nominationsOpen,
+    end: D.nominationsClose,
   },
   {
     title: 'Nominations close',
     date: '15 Dec 2026, Tuesday 1200H',
     description: `Nomination forms must reach ${SUBMIT_EMAIL} by 1200H.`,
+    start: D.nominationsClose,
   },
   {
     title: 'Campaigning',
     date: '16 - 18 Dec 2026, Wednesday to Friday',
     description: 'Candidates whose nominations are accepted may campaign.',
+    start: D.campaigningStart,
+    end: D.coolingOff,
   },
   {
     title: 'Cooling-off day',
     date: '19 Dec 2026, Saturday',
     description: 'No campaigning is allowed on this day.',
+    start: D.coolingOff,
+    end: D.votingOpens,
   },
   {
     title: 'Voting',
     date: '20 - 21 Dec 2026, Sunday and Monday',
     description: 'Club Members vote for the EXCO Representatives on NUSync.',
+    start: D.votingOpens,
+    end: D.votingCloses,
   },
   {
     title: 'Results',
     date: '22 Dec 2026, Tuesday',
     description: 'Results are released.',
+    start: D.votingCloses,
+    end: D.resultsDayEnd,
   },
 ];
 
@@ -79,6 +91,41 @@ function ByElectionCommittee() {
       <ul className='by-election-committee'>
         {committee.map(({ card }) => (
           <RoleCard key={card.name} member={card} onSelect={open}></RoleCard>
+        ))}
+      </ul>
+      {selected && <MemberModal member={selected} onClose={() => setSelected(null)}></MemberModal>}
+    </div>
+  );
+}
+
+// Valid candidates, sorted by surname as on the ballot (ECER Part V).
+// Only name, school and year go here: the nomination forms hold contact details that stay private.
+const candidates: RoleMember[] = [
+  { name: 'Chakola Antony Dennis', callName: 'Antony', section: 'School of Computing, Year 2', img: 'chakola_antony_dennis.jpg' },
+  { name: 'Chan Wei Guang', callName: 'Wei Guang', section: 'School of Computing, Year 3', img: 'chan_wei_guang.jpg' },
+].map(({ img, ...candidate }) => ({
+  ...candidate,
+  role: 'Candidate',
+  title: 'Candidate',
+  imgSrc: asset(`/elections/candidates/${img}`),
+  wing: '',
+  sectionIndex: 0,
+  isLead: false,
+}));
+
+function ByElectionCandidates() {
+  const [selected, setSelected] = useSelectedMember();
+
+  return (
+    <div className='officers w-full px-5' id='candidates-section'>
+      <h1 className='mt-8 mb-3'>Candidates</h1>
+      <p className='text-neutral-500 text-lg text-center max-w-2xl mx-auto mb-8'>
+        There are 2 candidates for 2 seats, so a Vote of Confidence will be held. Each candidate is elected if
+        Yes votes make up at least half of the valid votes cast for them.
+      </p>
+      <ul className='by-election-committee'>
+        {candidates.map((candidate) => (
+          <RoleCard key={candidate.name} member={candidate} onSelect={setSelected}></RoleCard>
         ))}
       </ul>
       {selected && <MemberModal member={selected} onClose={() => setSelected(null)}></MemberModal>}
@@ -138,9 +185,10 @@ function ByElections() {
           Two NUSSU Executive Committee (EXCO) Representatives will be elected from
           the NUS Students&apos; Computing Club.
         </p>
+        <p className='text-lg text-center font-semibold text-primary max-w-2xl'>
+          {BY_ELECTION_STATUS[byElectionPhase()]}
+        </p>
         <p className='text-center'>
-          <a href={asset(NOMINATION_FORM)} className={linkClass}>Nomination form</a>
-          <span className='text-neutral-400 mx-3'>|</span>
           <a href={asset(CLUB_STANDING_ORDERS)} target='_blank' rel='noopener noreferrer' className={linkClass}>
             By-Election Standing Orders
           </a>
@@ -156,6 +204,10 @@ function ByElections() {
           </span>
         }
       />
+
+      <ByElectionCandidates />
+
+      <Divider />
 
       <Section id='eligibility-section' title='Eligibility'>
         <ol className='list-decimal space-y-4 ml-4'>
