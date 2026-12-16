@@ -195,6 +195,10 @@ function ByElections() {
         </p>
       </div>
 
+      <ByElectionCandidates />
+
+      <Divider />
+
       <Timeline
         events={timelineEvents}
         blurb={
@@ -204,10 +208,6 @@ function ByElections() {
           </span>
         }
       />
-
-      <ByElectionCandidates />
-
-      <Divider />
 
       <Section id='eligibility-section' title='Eligibility'>
         <ol className='list-decimal space-y-4 ml-4'>
