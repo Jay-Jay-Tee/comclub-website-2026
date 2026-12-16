@@ -182,6 +182,36 @@
   ;
 }
 
+.member-modal-details {
+  @apply
+    mt-3
+    w-full
+    flex
+    flex-col
+    gap-2
+    border-t
+    border-slate-200
+    pt-3
+    text-sm
+  ;
+}
+
+.member-modal-details dt {
+  @apply
+    text-xs
+    font-semibold
+    uppercase
+    tracking-wide
+    text-slate-500
+  ;
+}
+
+.member-modal-details dd {
+  @apply
+    text-slate-800
+  ;
+}
+
 /* Only the quote is terminal-styled. */
 .member-quote-terminal {
   @apply

@@ -36,6 +36,8 @@ export interface RoleMember {
   sectionIndex: number;
   isLead: boolean;
   profile?: MemberProfile;
+  /** Extra label/value rows for the profile popup, e.g. a candidate's proposer. */
+  details?: { label: string; value: string }[];
 }
 
 interface MemberPhotoProps {

@@ -318,6 +318,18 @@ function ProfileBody({ member, profile }: ProfileBodyProps) {
         )
       }
       {
+        member.details && member.details.length > 0 && (
+          <dl className='member-modal-details'>
+            {member.details.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+      {
         profile?.quote && (
           <QuoteBlock
             key={member.name}

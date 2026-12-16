@@ -99,12 +99,31 @@ function ByElectionCommittee() {
 }
 
 // Valid candidates, sorted by surname as on the ballot (ECER Part V).
-// Only name, school and year go here: the nomination forms hold contact details that stay private.
+// Taken from the nomination forms. Phone numbers, NUS-IDs and signatures stay private.
 const candidates: RoleMember[] = [
-  { name: 'Chakola Antony Dennis', callName: 'Antony', section: 'School of Computing, Year 2', img: 'chakola_antony_dennis.jpg' },
-  { name: 'Chan Wei Guang', callName: 'Wei Guang', section: 'School of Computing, Year 3', img: 'chan_wei_guang.jpg' },
-].map(({ img, ...candidate }) => ({
+  {
+    name: 'Chakola Antony Dennis',
+    callName: 'Antony',
+    section: 'School of Computing, Year 2',
+    img: 'chakola_antony_dennis.jpg',
+    proposer: 'Chan Wei Guang',
+    seconder: 'Jeyaraj Justin',
+  },
+  {
+    name: 'Chan Wei Guang',
+    callName: 'Wei Guang',
+    section: 'School of Computing, Year 3',
+    img: 'chan_wei_guang.jpg',
+    proposer: 'Xavier Tham Chi Yin',
+    seconder: 'Chakola Antony Dennis',
+  },
+].map(({ img, proposer, seconder, ...candidate }) => ({
   ...candidate,
+  details: [
+    { label: 'Running for', value: 'NUSSU EXCO Representative' },
+    { label: 'Proposed by', value: proposer },
+    { label: 'Seconded by', value: seconder },
+  ],
   role: 'Candidate',
   title: 'Candidate',
   imgSrc: asset(`/elections/candidates/${img}`),
